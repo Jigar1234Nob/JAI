@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#000000">
+<title>JAI — Jigar's Artificial Intelligence</title>
+<style>
+:root{--bg:#000;--sidebar:#171717;--surface:#212121;--surface2:#2b2b2b;--border:#303030;--text:#ececec;--muted:#a1a1a1;--blue:#2563eb}
+*{box-sizing:border-box}html,body{height:100%;margin:0}body{background:var(--bg);color:var(--text);font:15px/1.45 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;overflow:hidden}button,textarea{font:inherit}button{color:inherit;cursor:pointer}
+.app{height:100dvh;display:grid;grid-template-columns:280px minmax(0,1fr);background:#000}
+.sidebar{background:var(--sidebar);display:flex;flex-direction:column;min-width:0;border-right:1px solid #292929;padding:13px 12px 10px}
+.side-top{display:flex;align-items:center;justify-content:space-between;padding:2px 5px 19px}.brand{font-size:23px;font-weight:750;letter-spacing:-.8px}.side-top-actions{display:flex;gap:5px}.plain-icon{border:0;background:transparent;color:#c8c8c8;border-radius:9px;width:36px;height:36px;display:grid;place-items:center}.plain-icon:hover,.nav-item:hover,.history-item:hover{background:#262626}.plain-icon svg,.nav-item svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.nav{display:grid;gap:3px}.nav-item{display:flex;align-items:center;gap:13px;padding:10px 9px;border:0;border-radius:9px;background:transparent;color:#d0d0d0;text-align:left;font-size:15px;min-height:42px}.nav-item.active{background:#252525;color:#fff}
+.section-label{font-size:13px;color:#aaa;font-weight:650;padding:24px 8px 9px}.side-scroll{overflow:auto;min-height:0;flex:1;scrollbar-width:thin;scrollbar-color:#4a4a4a transparent}.project{display:flex;align-items:center;gap:10px;padding:9px 8px;color:#c9c9c9;font-size:14px}.project svg{width:21px;height:21px;stroke:#aaa;fill:none;stroke-width:1.7}.history-item{display:block;width:100%;text-align:left;background:transparent;border:0;border-radius:8px;padding:10px 9px;color:#d0d0d0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:14px}
+.account{padding-top:10px;border-top:1px solid #2a2a2a}.account-row{display:flex;align-items:center;gap:10px;padding:9px 4px}.avatar{width:32px;height:32px;border-radius:50%;background:#1479ad;display:grid;place-items:center;font-size:12px;color:white}.account-name{font-weight:650}.account-plan{font-size:12px;color:#aaa}.upgrade{width:100%;border:1px solid #444;border-radius:24px;background:#242424;padding:11px;color:#eee;font-weight:650;margin-top:7px}.upgrade:hover{background:#303030}
+.main{min-width:0;display:flex;flex-direction:column;position:relative;background:#000}.topbar{height:58px;display:flex;align-items:center;justify-content:space-between;padding:0 19px;flex-shrink:0}.top-left{display:flex;align-items:center;gap:8px}.mobile-menu{display:none}.top-title{font-weight:650;font-size:17px}.top-actions{display:flex;align-items:center;gap:8px}.top-actions .plain-icon{width:35px;height:35px}
+.chat-area{flex:1;overflow:auto;padding:25px 24px 155px}.conversation{max-width:790px;margin:0 auto;min-height:100%;display:flex;flex-direction:column}.welcome{margin:auto;text-align:center;padding:20px}.welcome-logo{height:50px;width:50px;border-radius:17px;margin:0 auto 17px;background:#f2f2f2;color:#111;font-weight:800;font-size:25px;display:grid;place-items:center}.welcome h1{font-size:27px;letter-spacing:-.7px;font-weight:600;margin:0 0 8px}.welcome p{color:#999;margin:0}.messages{display:flex;flex-direction:column;gap:25px;padding-top:20px}.message{display:flex;gap:12px;align-items:flex-start}.message.user{justify-content:flex-end}.message .avatar-ai{width:29px;height:29px;flex-shrink:0;border-radius:50%;background:#f1f1f1;color:#111;display:grid;place-items:center;font-weight:800;font-size:13px}.bubble{max-width:min(720px,85%);white-space:pre-wrap;overflow-wrap:anywhere}.message.user .bubble{background:#303030;border-radius:20px;padding:11px 16px}.message.assistant .bubble{padding:3px 0}.meta{font-size:11px;color:#999;margin-bottom:5px}
+.composer-zone{position:absolute;bottom:0;left:0;right:0;padding:35px 22px 20px;background:linear-gradient(transparent,#000 23%)}.composer{max-width:790px;margin:0 auto;background:#212121;border:1px solid #414141;border-radius:28px;padding:11px 12px 10px;box-shadow:0 5px 30px #0008}.composer:focus-within{border-color:#555}.composer textarea{display:block;width:100%;resize:none;min-height:34px;max-height:180px;border:0;outline:0;background:transparent;color:#f2f2f2;padding:5px 9px;font-size:16px}.composer textarea::placeholder{color:#aaa}.composer-row{display:flex;align-items:center;justify-content:space-between;padding:3px 0 0}.composer-left,.composer-right{display:flex;align-items:center;gap:8px}.circle-tool{width:36px;height:36px;border:0;border-radius:50%;background:transparent;color:#d0d0d0;display:grid;place-items:center}.circle-tool:hover{background:#343434}.circle-tool svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.model-picker{position:relative}.model-trigger{height:37px;display:flex;align-items:center;gap:8px;border:0;background:transparent;color:#d0d0d0;border-radius:18px;padding:0 10px}.model-trigger:hover{background:#343434}.provider-mark{width:22px;height:22px;display:inline-grid;place-items:center}.provider-mark svg{width:22px;height:22px;display:block}.model-trigger .model-label{font-size:14px;color:#bdbdbd}.model-trigger .chevron{font-size:12px;color:#888;margin-left:1px}
+.model-menu{display:none;position:absolute;bottom:48px;left:0;width:300px;max-height:390px;overflow:auto;background:#252525;border:1px solid #444;border-radius:16px;padding:7px;box-shadow:0 16px 55px #000b;z-index:10}.model-menu.open{display:block}.menu-heading{font-size:11px;color:#999;text-transform:uppercase;letter-spacing:.8px;padding:9px 10px 5px}.model-option{width:100%;display:flex;align-items:center;gap:11px;text-align:left;background:transparent;border:0;border-radius:10px;padding:9px}.model-option:hover,.model-option.selected{background:#383838}.model-option .model-copy{flex:1;min-width:0}.model-option strong{font-size:13px;font-weight:600;display:block}.model-option small{font-size:11px;color:#aaa;display:block}.check{color:#eee;font-size:15px}
+.mic{color:#ddd}.voice{background:#fff;color:#111;width:38px;height:38px;border:0;border-radius:50%;display:grid;place-items:center}.voice:hover{background:#ddd}.voice svg{width:21px;height:21px;fill:#111;stroke:#111}
+.disclaimer{text-align:center;color:#858585;font-size:11px;margin:9px auto 0;max-width:790px}.toast{position:absolute;top:65px;left:50%;transform:translateX(-50%);background:#303030;border:1px solid #555;border-radius:10px;padding:9px 13px;color:#eee;font-size:12px;display:none;z-index:20}
+@media(min-width:1200px){.app{grid-template-columns:300px minmax(0,1fr)}}
+@media(max-width:760px){.app{grid-template-columns:1fr}.sidebar{display:none}.mobile-menu{display:grid}.topbar{padding:0 12px}.chat-area{padding:20px 15px 145px}.composer-zone{padding:25px 10px 12px}.top-title{font-size:16px}.welcome h1{font-size:23px}}
+
+[hidden]{display:none!important}.toast{position:fixed;z-index:99}
+.view{display:none;position:fixed;inset:0;z-index:50;background:#000;overflow:auto}.view.on{display:block}
+.center{min-height:100%;display:grid;place-items:center;padding:28px 20px}.card{width:100%;max-width:400px}
+.card h1,.phead h1{font-size:26px;font-weight:600;letter-spacing:-.6px;margin:0 0 6px;text-align:center}.sub{color:#9a9a9a;text-align:center;margin:0 0 24px}
+.logo-lg{width:44px;height:44px;border-radius:14px;background:#f2f2f2;color:#111;font-weight:800;font-size:22px;display:grid;place-items:center;margin:0 auto 18px}
+.fld{display:block;margin-bottom:14px}.fld>span{display:block;font-size:13px;color:#b5b5b5;margin-bottom:6px}
+.in{width:100%;height:46px;background:#171717;border:1px solid #3a3a3a;border-radius:12px;color:#f2f2f2;padding:0 14px;font-size:16px}.in:focus{outline:0;border-color:#8a8a8a}
+.btn{height:46px;border-radius:23px;border:0;font-weight:600;padding:0 20px;background:#f2f2f2;color:#111}.btn:hover{background:#d9d9d9}.btn.ghost{background:transparent;color:#eee;border:1px solid #444}.btn.ghost:hover{background:#262626}.btn.sm{height:34px;padding:0 14px;font-size:13px}.btn.danger{color:#ff9b9b}.btn:disabled{opacity:.5;cursor:default}.full{width:100%}
+.note{font-size:13px;border-radius:10px;padding:10px 12px;margin-bottom:14px}.note.err{background:#331a1a;color:#ffb4b4}.note.ok{background:#15281c;color:#a8e6bd}.note.info{background:#1b1b1b;color:#bdbdbd}
+.links{display:flex;justify-content:space-between;margin-top:18px;font-size:14px;color:#9a9a9a}.links button{background:none;border:0;padding:0;color:#e0e0e0;text-decoration:underline}
+.vhead{display:flex;align-items:center;gap:12px;padding:14px 22px;border-bottom:1px solid #222}.vhead b{font-size:17px}
+.phead{text-align:center;padding:52px 22px 0}.plans{max-width:820px;margin:0 auto;padding:34px 22px 60px;display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.plan{border:1px solid #333;border-radius:20px;padding:26px;display:flex;flex-direction:column}.plan.pro{border-color:#8a8a8a;background:#101010}.plan h3{margin:0 0 4px;font-size:20px}.plan p{margin:0;color:#999;font-size:14px}
+.price{font-size:30px;font-weight:600;letter-spacing:-1px;margin:16px 0 0}.price small{font-size:14px;color:#9a9a9a;font-weight:400;letter-spacing:0}
+.plan ul{list-style:none;padding:0;margin:20px 0 26px;display:grid;gap:11px;color:#d0d0d0;font-size:14px}.plan li{padding-left:24px;position:relative}.plan li::before{content:"";position:absolute;left:4px;top:3px;width:6px;height:11px;border:solid #bbb;border-width:0 2px 2px 0;transform:rotate(45deg)}.plan .btn{margin-top:auto}
+.adm{display:grid;grid-template-columns:190px 1fr;min-height:calc(100% - 62px)}.tabs{border-right:1px solid #222;padding:14px;display:grid;gap:3px;align-content:start}.tabs button{text-align:left;background:none;border:0;border-radius:9px;padding:10px 12px;color:#c0c0c0}.tabs button.on,.tabs button:hover{background:#1f1f1f;color:#fff}
+.pane{padding:26px 28px 60px;max-width:1000px;min-width:0}.pane h2{margin:0 0 4px;font-size:20px}.d{margin:0 0 20px;color:#999;font-size:14px}.pane small{color:#888}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.stat{border:1px solid #2a2a2a;border-radius:14px;padding:16px}.stat b{display:block;font-size:24px;font-weight:600}.stat span{color:#999;font-size:13px}
+.wrap{overflow-x:auto}.tbl{width:100%;border-collapse:collapse;font-size:14px}.tbl th{text-align:left;font-weight:500;color:#999;font-size:13px;padding:10px 12px;border-bottom:1px solid #2a2a2a}.tbl td{padding:11px 12px;border-bottom:1px solid #1d1d1d;vertical-align:middle}
+.pill{display:inline-block;border-radius:20px;padding:2px 10px;font-size:12px;background:#262626;color:#ccc}.pill.pro{background:#e8e8e8;color:#111}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end;margin:0 0 18px}.row .fld{margin:0;flex:1;min-width:150px}.row .btn{height:46px}
+.sw{width:40px;height:23px;border-radius:12px;border:0;background:#444;position:relative;padding:0}.sw::after{content:"";position:absolute;top:3px;left:3px;width:17px;height:17px;border-radius:50%;background:#fff;transition:transform .15s}.sw[aria-checked=true]{background:#2f9e5b}.sw[aria-checked=true]::after{transform:translateX(17px)}
+.sel{height:36px;background:#171717;border:1px solid #3a3a3a;border-radius:9px;color:#eee;padding:0 8px;font-size:14px}.row .sel{height:46px;border-radius:12px;width:100%}
+.account{position:relative}.account-row{width:100%;background:none;border:0;border-radius:10px;text-align:left}.account-row:hover{background:#222}
+.acct-menu{display:none;position:absolute;bottom:calc(100% - 6px);left:0;right:0;background:#252525;border:1px solid #444;border-radius:14px;padding:6px;box-shadow:0 14px 40px #000b;z-index:15}.acct-menu.open{display:block}
+.acct-menu button{display:block;width:100%;text-align:left;background:none;border:0;border-radius:9px;padding:10px 12px}.acct-menu button:hover{background:#333}.acct-menu .who{padding:8px 12px;font-size:13px;color:#aaa;border-bottom:1px solid #3a3a3a;margin-bottom:4px;overflow:hidden;text-overflow:ellipsis}
+.lock{font-size:11px;color:#bbb;border:1px solid #4a4a4a;border-radius:10px;padding:1px 8px}
+@media(max-width:760px){.plans{grid-template-columns:1fr}.adm{grid-template-columns:1fr}.tabs{display:flex;overflow:auto;border-right:0;border-bottom:1px solid #222}.stats{grid-template-columns:1fr 1fr}.pane{padding:20px 16px 50px}.sidebar{position:fixed;inset:0 auto 0 0;width:290px;z-index:40;display:flex;transform:translateX(-100%);transition:transform .2s}.sidebar.open{transform:none}}
+@media(prefers-reduced-motion:reduce){.sidebar,.sw::after{transition:none}}
+
+.view{padding:24px 16px;background:rgba(0,0,0,.62)}.view.on{display:grid}
+.dlg{position:relative;width:100%;max-width:400px;background:#212121;border:1px solid #3a3a3a;border-radius:24px;padding:34px 28px 28px;box-shadow:0 24px 80px #000a;margin:auto}
+.dlg.wide{max-width:820px;padding:0}.dlg.big{max-width:1040px;height:min(82vh,760px);padding:0;display:flex;flex-direction:column;overflow:hidden}
+.x{position:absolute;top:14px;right:14px;width:34px;height:34px;border-radius:50%;border:0;background:transparent;color:#bbb;font-size:16px;z-index:2}.x:hover{background:#333}
+.dlg.big .vhead{padding:18px 24px}.dlg.big .adm{flex:1;min-height:0}.dlg.big .pane{overflow:auto;max-width:none}.dlg.big .tabs{overflow:auto}
+#topGuest{display:flex;gap:8px}.hq{height:38px;font-size:14px;margin:4px 0 2px}
+.guest{display:grid;gap:8px;padding:8px 4px 2px}.guest b{font-size:14px}.guest span{font-size:12px;color:#9a9a9a;margin-bottom:4px}
+.hrow{display:flex;align-items:center;border-radius:8px}.hrow:hover,.hrow.on{background:#262626}.hrow .history-item{flex:1;min-width:0}.hrow .history-item:hover{background:none}.hdel{opacity:0;background:none;border:0;color:#999;padding:0 11px;height:36px}.hrow:hover .hdel,.hrow:focus-within .hdel{opacity:1}.hdel:hover{color:#ff9b9b}
+.empty-h{color:#777;font-size:13px;padding:8px 10px}
+.md{white-space:normal}.md p{margin:0 0 12px}.md p:last-child{margin:0}.md code{background:#2b2b2b;border-radius:6px;padding:1px 6px;font:13px ui-monospace,Menlo,Consolas,monospace}.md pre{background:#171717;border:1px solid #333;border-radius:12px;padding:14px;overflow-x:auto;margin:10px 0;white-space:pre}.md pre code{background:none;padding:0}
+.acts{margin-top:6px}.acts button{background:none;border:0;color:#999;font-size:12px;padding:4px 8px;border-radius:8px}.acts button:hover{background:#262626;color:#eee}
+@media(hover:none){.hdel{opacity:1}}@media(max-width:760px){.dlg{padding:30px 20px 22px;border-radius:20px}.dlg.big{height:90vh;padding:0}}
+</style>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.57.4/dist/umd/supabase.min.js"></script>
+</head>
+<body>
+<div class="app">
+<aside class="sidebar" id="sidebar">
+ <div class="side-top"><div class="brand">JAI</div><div class="side-top-actions">
+  
+  <button class="plain-icon" id="collapse" title="Collapse sidebar" aria-label="Collapse sidebar"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16"/></svg></button>
+ </div></div>
+ <nav class="nav">
+  <button class="nav-item active" id="newChat"><svg viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L8 18l-4 1 1-4Z"/></svg>New chat</button>
+           <button class="nav-item" id="searchBtn"><svg viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="7.2"/><path d="m16.2 16.2 5 5"/></svg>Search chats</button><input class="in hq" id="hq" placeholder="Search chats" aria-label="Search chats" hidden>
+ </nav>
+ <div class="side-scroll">
+  <div class="section-label">Projects</div>
+  <div class="project"><svg viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h5l2 2h7a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>Projects</div>
+  <div class="section-label">Recents</div>
+  <div id="history"></div>
+ </div>
+ <div class="account"><div class="guest" id="guestBox" hidden><b>Sign up or log in</b><span>Save your chats and unlock more models.</span><button class="btn sm full" data-auth="up">Sign up</button><button class="btn ghost sm full" data-auth="in">Log in</button></div>
+  <div class="acct-menu" id="acctMenu"><div class="who" id="aWho"></div><button data-go="premium">Plan and billing</button><button data-go="admin" id="mAdmin" hidden>Admin panel</button><button id="signOut">Sign out</button></div>
+  <button class="account-row" id="acctBtn" aria-haspopup="menu"><div class="avatar" id="avatar"></div><div><div class="account-name" id="aName"></div><div class="account-plan" id="aPlan"></div></div></button>
+  <button class="upgrade" data-go="premium" id="upBtn">Upgrade to Premium</button>
+ </div>
+</aside>
+<main class="main">
+ <header class="topbar"><div class="top-left">
+  <button class="plain-icon mobile-menu" id="openSidebar" aria-label="Open menu"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+  <div class="top-title">JAI</div>
+ </div><div class="top-actions"><div id="topGuest" hidden><button class="btn ghost sm" data-auth="in">Log in</button> <button class="btn sm" data-auth="up">Sign up for free</button></div>
+  
+  
+ </div></header>
+ <section class="chat-area" id="chatArea"><div class="conversation">
+  <div class="welcome" id="welcome"><div class="welcome-logo">J</div><h1>What can I help with?</h1><p>Pick a model below and start a conversation.</p></div>
+  <div class="messages" id="messages"></div>
+ </div></section>
+ <div class="composer-zone">
+  <div class="composer">
+   <textarea id="prompt" rows="1" placeholder="Ask anything" aria-label="Message JAI"></textarea>
+   <div class="composer-row">
+    <div class="composer-left">
+     <div class="model-picker"><button class="model-trigger" id="modelTrigger" aria-label="Select AI model"><span class="provider-mark" id="selectedIcon"></span><span class="model-label" id="selectedLabel">GPT-4o</span><span class="chevron">⌄</span></button><div class="model-menu" id="modelMenu"><div class="menu-heading">Choose a model</div><div id="modelOptions"></div></div></div>
+    </div>
+    <div class="composer-right"><button class="voice" id="send" title="Send message" aria-label="Send message"><svg viewBox="0 0 24 24"><path d="M12 19V5m-6 6 6-6 6 6" fill="none" stroke="#111" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
+   </div>
+  </div>
+  <div class="disclaimer">JAI can make mistakes. Check important information.</div>
+ </div>
+ <div class="toast" id="toast"></div>
+</main>
+</div>
+<div class="view" id="v-auth" role="dialog" aria-modal="true" aria-label="Account"><form class="dlg card" id="authForm" novalidate><button type="button" class="x" data-go="chat" aria-label="Close">✕</button>
+ <div class="logo-lg">J</div><h1 id="aTitle"></h1><p class="sub" id="aSub"></p><div id="aNote"></div>
+ <label class="fld" data-f="name"><span>Name</span><input class="in" id="name" autocomplete="name"></label>
+ <label class="fld" data-f="email"><span>Email</span><input class="in" id="email" type="email" autocomplete="email"></label>
+ <label class="fld" data-f="pass"><span id="pLabel">Password</span><input class="in" id="pass" type="password"></label>
+ <button class="btn full" id="aSubmit"></button><div class="links" id="aLinks"></div>
+ <p class="sub" id="demoNote" style="margin:26px 0 0;font-size:13px" hidden>Preview mode: no Supabase project is connected, so accounts and chats stay in this browser. The first account you create becomes the admin.</p>
+</form></div>
+<div class="view" id="v-premium" role="dialog" aria-modal="true" aria-label="Upgrade"><div class="dlg wide"><button class="x" data-go="chat" aria-label="Close">✕</button>
+ <div class="phead"><h1>Upgrade to JAI Premium</h1><p class="sub">Use every model on JAI, including the most capable ones.</p></div><div class="plans" id="plans"></div></div></div>
+<div class="view" id="v-admin" role="dialog" aria-modal="true" aria-label="Admin"><div class="dlg big"><button class="x" data-go="chat" aria-label="Close">✕</button><div class="vhead"><b>JAI admin</b></div>
+ <div class="adm"><nav class="tabs" id="tabs"></nav><section class="pane" id="pane"></section></div></div></div>
+<script>
+const icons={
+ openai:`<svg viewBox="0 0 32 32" aria-label="OpenAI"><g fill="none" stroke="#e8e8e8" stroke-width="2.35" stroke-linecap="round" stroke-linejoin="round"><path d="M16 4.2a6 6 0 0 1 5.2 3l2.1 3.6a6 6 0 0 1-2.2 8.2l-3.5 2"/><path d="M16 4.2a6 6 0 0 0-5.2 3L8.7 10.8a6 6 0 0 0 2.2 8.2l3.5 2"/><path d="M27.1 12.2a6 6 0 0 1-1.1 7.1l-2.2 3.6a6 6 0 0 1-8.2 2.2l-3.5-2"/><path d="M27.1 12.2a6 6 0 0 0-5.2-3h-4.2a6 6 0 0 0-6 6v4"/><path d="M4.9 12.2a6 6 0 0 0 1.1 7.1l2.2 3.6a6 6 0 0 0 8.2 2.2l3.5-2"/><path d="M4.9 12.2a6 6 0 0 1 5.2-3h4.2a6 6 0 0 1 6 6v4"/></g></svg>`,
+ anthropic:`<svg viewBox="0 0 32 32" aria-label="Anthropic"><g fill="#e7e7e7"><path d="M13.2 4h5.6L29 28h-5.8L16 10.4 8.8 28H3z"/></g></svg>`,
+ google:`<svg viewBox="0 0 32 32" aria-label="Google Gemini"><defs><linearGradient id="gem" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#78a9ff"/><stop offset=".48" stop-color="#b18cff"/><stop offset="1" stop-color="#f39acb"/></linearGradient></defs><path fill="url(#gem)" d="M16 1.8c2.1 8.2 5.9 12 14.2 14.2C21.9 18.1 18.1 21.9 16 30.2 13.9 21.9 10.1 18.1 1.8 16 10.1 13.8 13.9 10 16 1.8Z"/></svg>`,
+ deepseek:`<svg viewBox="0 0 32 32" aria-label="DeepSeek"><path fill="#65a9ff" d="M5 17c3-8 11-12 18-8 2 1 4 3 4 6-3-2-6-2-9 0 4 0 7 2 9 6-5-2-9-1-12 3-4 1-8-1-10-4 4 1 7 0 9-3-3 1-6 1-9 0Z"/></svg>`,
+ xai:`<svg viewBox="0 0 32 32" aria-label="xAI"><path d="M5 5 27 27M27 5 5 27" stroke="#eee" stroke-width="3.2" stroke-linecap="round"/></svg>`,
+ mistral:`<svg viewBox="0 0 32 32" aria-label="Mistral"><path fill="#f2a36b" d="M4 5h8v5h8V5h8v8h-8v5h-8v-5H4zM4 18h8v5h8v-5h8v9h-8v-4h-8v4H4z"/></svg>`,
+ meta:`<svg viewBox="0 0 32 32" aria-label="Meta"><path d="M4 21c4-13 9-17 14-10 4 6 7 12 10 9 2-2 0-8-3-10-4-3-8 2-12 10-3 6-6 7-8 4-1-1-2-2-1-3Z" fill="none" stroke="#8ab4f8" stroke-width="3" stroke-linecap="round"/></svg>`
+};
+let models=[];
+let selected={id:"",name:"JAI",provider:"",icon:"generic",tier:"free"};
+const $=id=>document.getElementById(id);
+function toast(t){$("toast").textContent=t;$("toast").style.display="block";clearTimeout(toast.timer);toast.timer=setTimeout(()=>$("toast").style.display="none",2400)}
+function renderModels(){
+ $("modelOptions").innerHTML="";
+ let last="";
+ models.forEach(m=>{
+  if(m.group!==last){let h=document.createElement("div");h.className="menu-heading";h.textContent=m.group;$("modelOptions").appendChild(h);last=m.group}
+  let b=document.createElement("button");b.className="model-option"+(m.id===selected.id?" selected":"");
+  b.innerHTML=`<span class="provider-mark">${icons[m.icon]}</span><span class="model-copy"><strong>${m.name}</strong><small>${m.provider}</small></span>${!canUse(m)?'<span class="lock">'+(me?"Premium":"Log in")+'</span>':""}<span class="check">${m.id===selected.id?"✓":""}</span>`;
+  b.onclick=()=>{if(!canUse(m)){$("modelMenu").classList.remove("open");return needAccess()}selected=m;updateSelected();$("modelMenu").classList.remove("open")};$("modelOptions").appendChild(b)
+ });
+}
+function updateSelected(){$("selectedIcon").innerHTML=icons[selected.icon];$("selectedLabel").textContent=selected.name;renderModels()}
+function resize(){let t=$("prompt");t.style.height="auto";t.style.height=Math.min(t.scrollHeight,180)+"px"}
+function newChat(){cur=null;drawHist();showChat();$("prompt").value="";resize();$("prompt").focus()}
+function md(t){return t.split(/```/).map((p,i)=>i%2?`<pre><code>${h(p.replace(/^[\w-]*\n/,""))}</code></pre>`:h(p).split(/\n{2,}/).filter(x=>x.trim()).map(x=>"<p>"+x.replace(/`([^`]+)`/g,"<code>$1</code>").replace(/\*\*([^*]+)\*\*/g,"<b>$1</b>").replace(/\n/g,"<br>")+"</p>").join("")).join("")}
+async function addMessage(role,text,model,animate){
+ $("welcome").style.display="none";const row=document.createElement("div"),box=$("chatArea");row.className="message "+role;
+ if(role==="user"){row.innerHTML='<div class="bubble"></div>';row.firstChild.textContent=text;$("messages").appendChild(row)}
+ else{row.innerHTML=`<div class="avatar-ai">J</div><div class="bubble"><div class="meta">${h(model||"JAI")}</div><div class="md"></div><div class="acts"><button>Copy</button></div></div>`;$("messages").appendChild(row);
+  const el=row.querySelector(".md"),step=Math.max(3,Math.ceil(text.length/120));
+  if(animate&&!matchMedia("(prefers-reduced-motion: reduce)").matches)for(let i=0;i<text.length;i+=step){el.innerHTML=md(text.slice(0,i+step));box.scrollTop=box.scrollHeight;await new Promise(r=>setTimeout(r,16))}
+  el.innerHTML=md(text);row.querySelector(".acts button").onclick=e=>{navigator.clipboard?.writeText(text);e.target.textContent="Copied";setTimeout(()=>e.target.textContent="Copy",1500)}}
+ box.scrollTop=box.scrollHeight}
+const RECOVERY=/type=recovery/.test(location.hash);
+const CFG={url:"https://ckodihtfcigrtevsnumx.supabase.co",anon:"sb_publishable_9-pbEZzIhceItfgLNddLPg_d2wr_LUi"}; // public values only; never put a secret key here
+const sb=CFG.url&&window.supabase?window.supabase.createClient(CFG.url,CFG.anon):null;
+const store={g:(k,d)=>{try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},s:(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const h=v=>String(v??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const SEED=[["gpt-4o","GPT-4o","OpenAI","free"],["gpt-4.1","GPT-4.1","OpenAI","premium"],["o3","o3","OpenAI","premium"],["claude-sonnet","Claude Sonnet","Anthropic","premium"],["claude-opus","Claude Opus","Anthropic","premium"],["gemini-2.5-flash","Gemini 2.5 Flash","Google","free"],["gemini-2.5-pro","Gemini 2.5 Pro","Google","premium"],["deepseek-chat","DeepSeek Chat","DeepSeek","free"],["grok","Grok","xAI","premium"],["mistral-large","Mistral Large","Mistral","free"],["llama","Llama","Meta","free"]].map((r,i)=>({id:r[0],name:r[1],provider:r[2],tier:r[3],enabled:true,sort:i}));
+const demo={
+ u:()=>store.g("jai:users",[]),
+ async me(){return this.u().find(x=>x.id===store.g("jai:me",""))||null},
+ async signIn(e,p){const u=this.u().find(x=>x.email===e.toLowerCase());if(!u||u.pw!==p)throw Error("Incorrect email or password.");store.s("jai:me",u.id)},
+ async signUp(e,p,n){const us=this.u();if(us.some(x=>x.email===e.toLowerCase()))throw Error("An account with this email already exists.");const u={id:crypto.randomUUID(),email:e.toLowerCase(),name:n,pw:p,plan:"free",role:us.length?"user":"admin",disabled:false,created_at:new Date().toISOString()};us.push(u);store.s("jai:users",us);store.s("jai:me",u.id);return false},
+ async forgot(){},
+ async setPassword(p){const us=this.u(),u=us.find(x=>x.id===store.g("jai:me",""));u.pw=p;store.s("jai:users",us)},
+ async signOut(){store.s("jai:me","")},
+ async listUsers(){return this.u()},
+ async updateUser(id,p){const us=this.u();Object.assign(us.find(x=>x.id===id),p);store.s("jai:users",us)},
+ async listModels(){return store.g("jai:models",SEED)},
+ async saveModel(m){const a=store.g("jai:models",SEED),i=a.findIndex(x=>x.id===m.id);i<0?a.push(m):Object.assign(a[i],m);store.s("jai:models",a)},
+ async delModel(id){store.s("jai:models",store.g("jai:models",SEED).filter(x=>x.id!==id))},
+ async getSettings(){return store.g("jai:cfg",{price_label:"$9.99",demo_model:"gpt-4o",guest_limit:5})},
+ async saveSettings(v){store.s("jai:cfg",{...store.g("jai:cfg",{}),...v})},
+ async keyStatus(){return Object.entries(store.g("jai:keys",{})).map(([provider,last4])=>({provider,last4}))},
+ async setKey(p,k){const o=store.g("jai:keys",{});k?o[p]=k.slice(-4):delete o[p];store.s("jai:keys",o)},
+ async chat(){await new Promise(r=>setTimeout(r,500));return "This is a demo reply. Connect a Supabase project and deploy the chat function to get live answers from "+selected.name+"."},
+ async checkout(){throw Error("Stripe isn't connected in demo mode. Grant Premium from Admin > Users instead.")}
+};
+const ok=({data,error})=>{if(error)throw error;return data};
+const real={
+ async me(){const {data:{session}}=await sb.auth.getSession();if(!session)return null;const p=ok(await sb.from("profiles").select("*").eq("id",session.user.id).single());return p},
+ async signIn(e,p){ok(await sb.auth.signInWithPassword({email:e,password:p}))},
+ async signUp(e,p,n){const d=ok(await sb.auth.signUp({email:e,password:p,options:{data:{name:n},emailRedirectTo:location.origin+location.pathname}}));return !d.session},
+ async forgot(e){ok(await sb.auth.resetPasswordForEmail(e,{redirectTo:location.origin+location.pathname}))},
+ async setPassword(p){ok(await sb.auth.updateUser({password:p}))},
+ signOut:()=>sb.auth.signOut(),
+ async listUsers(){return ok(await sb.from("profiles").select("*").order("created_at",{ascending:false}))},
+ async updateUser(id,p){ok(await sb.rpc("admin_update_profile",{uid:id,patch:p}))},
+ async listModels(){return ok(await sb.from("models").select("*").order("sort"))},
+ async saveModel(m){ok(await sb.from("models").upsert(m))},
+ async delModel(id){ok(await sb.from("models").delete().eq("id",id))},
+ async getSettings(){return ok(await sb.from("app_settings").select("*").eq("id",1).single())},
+ async saveSettings(v){ok(await sb.from("app_settings").update(v).eq("id",1))},
+ async keyStatus(){return ok(await sb.rpc("admin_provider_key_status"))},
+ async setKey(p,k){ok(await sb.rpc("admin_set_provider_key",{p,k}))},
+ async chat(model,messages){const r=await sb.functions.invoke("chat",{body:{model,messages}});if(r.error){let m=r.error.message;try{m=(await r.error.context.json()).error||m}catch(e){}throw Error(m)}return r.data.reply},
+ async checkout(){location.href=ok(await sb.functions.invoke("checkout")).url}
+};
+const api=sb?real:demo;
+let me=null,cfg={},sending=false,tab="Overview",mode="in";
+const isPrem=()=>!!me&&(me.plan==="premium"||me.role==="admin");
+const canUse=m=>me?(m.tier==="free"||isPrem()):m.id===cfg.demo_model;
+const ICO=p=>({OpenAI:"openai",Anthropic:"anthropic",Google:"google",DeepSeek:"deepseek",xAI:"xai",Mistral:"mistral",Meta:"meta"}[p]||"generic");
+icons.generic='<svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="10" fill="none" stroke="#bbb" stroke-width="2.4"/><circle cx="16" cy="16" r="3.2" fill="#bbb"/></svg>';
+function go(v){if(v==="admin"&&me?.role!=="admin")return;document.querySelectorAll(".view").forEach(e=>e.classList.toggle("on",e.id==="v-"+v));if(v==="premium")renderPlans();if(v==="admin")adminTab(tab)}
+async function loadModels(){models=(await api.listModels()).filter(m=>m.enabled).map(m=>({...m,icon:ICO(m.provider),group:m.provider}));selected=models.find(canUse)||models[0]||{id:"",name:"No models",provider:"",icon:"generic",tier:"free"};updateSelected()}
+function paintAcct(){const g=!me;["guestBox","topGuest"].forEach(i=>$(i).hidden=!g);$("acctBtn").hidden=g;if(g){$("upBtn").hidden=true;$("mAdmin").hidden=true;return}const n=me.name||me.email.split("@")[0];$("avatar").textContent=n.slice(0,2).toUpperCase();$("aName").textContent=n;$("aPlan").textContent=me.role==="admin"?"Admin":isPrem()?"JAI Premium":"JAI Free";$("aWho").textContent=me.email;$("mAdmin").hidden=me.role!=="admin";$("upBtn").hidden=isPrem()}
+async function enter(){
+ me=await api.me();
+ if(me?.disabled){await api.signOut();me=null;setMode("in",["err","This account has been disabled."]);return go("auth")}
+ cfg=(await api.getSettings().catch(()=>null))||{};await loadModels();paintAcct();loadChats();go("chat");
+ if(/upgraded=1/.test(location.search))toast("Payment received. Your plan updates within a few seconds.")}
+/* auth */
+const MODES={in:{t:"Welcome back",s:"Sign in to continue to JAI.",b:"Sign in",f:["email","pass"],l:[["Create account","up"],["Forgot password?","forgot"]]},
+ up:{t:"Create your account",s:"Start with JAI Free. Upgrade any time.",b:"Create account",f:["name","email","pass"],l:[["I already have an account","in"]]},
+ forgot:{t:"Reset your password",s:"We'll email you a link to choose a new one.",b:"Send reset link",f:["email"],l:[["Back to sign in","in"]]},
+ reset:{t:"Choose a new password",s:"Use at least 8 characters.",b:"Update password",f:["pass"],l:[]}};
+function showNote(n){$("aNote").innerHTML=n?`<div class="note ${n[0]}" role="alert">${h(n[1])}</div>`:""}
+function setMode(m,note){mode=m;const c=MODES[m];$("aTitle").textContent=c.t;$("aSub").textContent=c.s;$("aSubmit").textContent=c.b;
+ document.querySelectorAll("[data-f]").forEach(e=>e.hidden=!c.f.includes(e.dataset.f));
+ $("pLabel").textContent=m==="in"?"Password":"Password (8+ characters)";$("pass").autocomplete=m==="in"?"current-password":"new-password";
+ $("aLinks").innerHTML=c.l.map(l=>`<button type="button" data-m="${l[1]}">${l[0]}</button>`).join("");showNote(note)}
+$("aLinks").onclick=e=>{const b=e.target.closest("[data-m]");if(b)setMode(b.dataset.m)};
+$("authForm").onsubmit=async e=>{e.preventDefault();const em=$("email").value.trim(),pw=$("pass").value,btn=$("aSubmit");
+ if(mode!=="reset"&&!/^\S+@\S+\.\S+$/.test(em))return showNote(["err","Enter a valid email address."]);
+ if(mode==="in"&&!pw)return showNote(["err","Enter your password."]);
+ if((mode==="up"||mode==="reset")&&pw.length<8)return showNote(["err","Use at least 8 characters for your password."]);
+ btn.disabled=true;
+ try{
+  if(mode==="in"){await api.signIn(em,pw);await enter()}
+  else if(mode==="up"){const verify=await api.signUp(em,pw,$("name").value.trim());if(verify)setMode("in",["ok","Account created. Click the verification link we emailed you, then sign in."]);else await enter()}
+  else if(mode==="forgot"){await api.forgot(em);setMode("in",["ok","If an account exists for that email, a reset link is on its way."])}
+  else{await api.setPassword(pw);await enter()}
+ }catch(err){showNote(["err",err.message||"Something went wrong. Try again."])}
+ btn.disabled=false};
+$("signOut").onclick=async()=>{await api.signOut();me=null;$("acctMenu").classList.remove("open");setMode("in");$("pass").value="";await enter()};
+/* premium */
+function renderPlans(){const p=isPrem();$("plans").innerHTML=`
+<div class="plan"><h3>Free</h3><p>For trying JAI out.</p><div class="price">$0 <small>forever</small></div><ul><li>Chat with all free models</li><li>Switch models at any time</li><li>Standard message limits</li></ul><button class="btn ghost" disabled>${p?"Included":"Your current plan"}</button></div>
+<div class="plan pro"><h3>Premium</h3><p>For people who want the best model for each task.</p><div class="price">${h(cfg.price_label||"$9.99")} <small>per month</small></div><ul><li>Every premium model on JAI</li><li>Higher daily message limits</li><li>Early access to new models</li></ul><button class="btn" id="upgradeBtn" ${p?"disabled":""}>${p?"Your current plan":"Upgrade to Premium"}</button></div>`}
+$("plans").onclick=async e=>{if(e.target.id!=="upgradeBtn")return;e.target.disabled=true;try{await api.checkout()}catch(err){toast(err.message)}e.target.disabled=false};
+/* admin */
+async function adminTab(t){tab=t;$("tabs").innerHTML=["Overview","Users","Models","API keys","Billing"].map(x=>`<button class="${x===t?"on":""}" data-t="${x}">${x}</button>`).join("");
+ const p=$("pane");p.onclick=p.onchange=null;p.innerHTML='<p class="d">Loading…</p>';
+ try{await({Overview:aOver,Users:aUsers,Models:aModels,"API keys":aKeys,Billing:aBill})[t](p)}catch(e){p.innerHTML=`<div class="note err">${h(e.message)}</div>`}}
+$("tabs").onclick=e=>{const b=e.target.closest("[data-t]");if(b)adminTab(b.dataset.t)};
+async function aOver(p){const u=await api.listUsers(),m=await api.listModels();
+ const st=[["Users",u.length],["Premium members",u.filter(x=>x.plan==="premium").length],["Active models",m.filter(x=>x.enabled).length],["Premium models",m.filter(x=>x.tier==="premium").length]];
+ p.innerHTML=`<h2>Overview</h2><p class="d">Your members and model catalog at a glance.</p><div class="stats">${st.map(s=>`<div class="stat"><b>${s[1]}</b><span>${s[0]}</span></div>`).join("")}</div>`}
+async function aUsers(p){const u=await api.listUsers();
+ const draw=q=>{p.querySelector("tbody").innerHTML=u.filter(x=>(x.email+(x.name||"")).toLowerCase().includes(q)).map(x=>`<tr><td>${h(x.name||x.email)}<br><small>${h(x.email)}</small></td><td>${x.disabled?'<span class="pill">Disabled</span>':`<span class="pill ${x.plan==="premium"?"pro":""}">${x.plan}</span>`}</td><td>${x.role}</td><td>${new Date(x.created_at).toLocaleDateString()}</td><td style="white-space:nowrap"><button class="btn ghost sm" data-u="${x.id}" data-a="plan">${x.plan==="premium"?"Make free":"Give Premium"}</button> <button class="btn ghost sm" data-u="${x.id}" data-a="role">${x.role==="admin"?"Remove admin":"Make admin"}</button> <button class="btn ghost sm danger" data-u="${x.id}" data-a="dis">${x.disabled?"Enable":"Disable"}</button></td></tr>`).join("")||'<tr><td colspan="5" class="d">No users match.</td></tr>'};
+ p.innerHTML=`<h2>Users</h2><p class="d">${u.length} account${u.length===1?"":"s"}. Changes apply immediately.</p><div class="row"><label class="fld"><span>Search</span><input class="in" id="uq" placeholder="Name or email"></label></div><div class="wrap"><table class="tbl"><thead><tr><th>User</th><th>Plan</th><th>Role</th><th>Joined</th><th></th></tr></thead><tbody></tbody></table></div>`;
+ draw("");$("uq").oninput=e=>draw(e.target.value.toLowerCase());
+ p.onclick=async e=>{const b=e.target.closest("[data-u]");if(!b)return;const x=u.find(r=>r.id===b.dataset.u),a=b.dataset.a;
+  if(x.id===me.id&&a!=="plan")return toast("You can't change your own role or status.");
+  const patch=a==="plan"?{plan:x.plan==="premium"?"free":"premium"}:a==="role"?{role:x.role==="admin"?"user":"admin"}:{disabled:!x.disabled};
+  try{await api.updateUser(x.id,patch);Object.assign(x,patch);if(x.id===me.id){me=await api.me();paintAcct();await loadModels()}draw($("uq").value.toLowerCase())}catch(err){toast(err.message)}}}
+async function aModels(p){const m=await api.listModels();
+ p.innerHTML=`<h2>Models</h2><p class="d">Choose which AIs appear in the picker and whether they need Premium. Add each provider's key under API keys.</p>
+ <div class="row"><label class="fld"><span>Model for visitors without an account</span><select class="sel" id="dm">${m.filter(x=>x.enabled).map(x=>`<option value="${h(x.id)}" ${x.id===cfg.demo_model?"selected":""}>${h(x.name)}</option>`).join("")}</select></label><label class="fld"><span>Free messages per visitor</span><input class="in" id="gl" type="number" min="0" max="100" value="${cfg.guest_limit??5}"></label><button class="btn" id="dsave" type="button">Save</button></div>
+ <div class="wrap"><table class="tbl"><thead><tr><th>Model</th><th>Provider</th><th>Access</th><th>Enabled</th><th></th></tr></thead><tbody>${m.map(x=>`<tr><td>${h(x.name)}<br><small>${h(x.id)}</small></td><td>${h(x.provider)}</td><td><select class="sel" data-m="${h(x.id)}" aria-label="Access for ${h(x.name)}"><option value="free" ${x.tier==="free"?"selected":""}>Free</option><option value="premium" ${x.tier==="premium"?"selected":""}>Premium</option></select></td><td><button class="sw" role="switch" aria-label="Enabled" aria-checked="${x.enabled}" data-m="${h(x.id)}" data-k="on"></button></td><td><button class="btn ghost sm danger" data-m="${h(x.id)}" data-k="del">Remove</button></td></tr>`).join("")}</tbody></table></div>
+ <h2 style="margin:34px 0 12px;font-size:17px">Add a model</h2>
+ <form class="row" id="addM"><label class="fld"><span>Display name</span><input class="in" name="mname" required></label><label class="fld"><span>Provider</span><input class="in" name="mprov" list="provs" required><datalist id="provs"><option>OpenAI</option><option>Anthropic</option><option>Google</option><option>DeepSeek</option><option>xAI</option><option>Mistral</option><option>Meta</option></datalist></label><label class="fld"><span>Model ID</span><input class="in" name="mid" required></label><label class="fld"><span>Access</span><select class="sel" name="mtier"><option value="free">Free</option><option value="premium">Premium</option></select></label><button class="btn">Add model</button></form>`;
+ p.onchange=async e=>{const s=e.target.closest("select[data-m]");if(!s)return;const x=m.find(r=>r.id===s.dataset.m);try{await api.saveModel({...x,tier:s.value});x.tier=s.value;await loadModels()}catch(err){toast(err.message);s.value=x.tier}};
+ p.onclick=async e=>{if(e.target.id==="dsave"){const v={demo_model:$("dm").value,guest_limit:+$("gl").value};try{await api.saveSettings(v);cfg={...cfg,...v};await loadModels();toast("Visitor settings saved.")}catch(err){toast(err.message)}return}const b=e.target.closest("button[data-m]");if(!b)return;const x=m.find(r=>r.id===b.dataset.m);
+  try{if(b.dataset.k==="del"){if(!confirm("Remove "+x.name+" from JAI?"))return;await api.delModel(x.id)}else await api.saveModel({...x,enabled:!x.enabled});await loadModels();aModels(p)}catch(err){toast(err.message)}};
+ $("addM").onsubmit=async e=>{e.preventDefault();const f=e.target,id=f.mid.value.trim();if(m.some(r=>r.id===id))return toast("A model with that ID already exists.");
+  try{await api.saveModel({id,name:f.mname.value.trim(),provider:f.mprov.value.trim(),tier:f.mtier.value,enabled:true,sort:m.length});await loadModels();aModels(p)}catch(err){toast(err.message)}}}
+async function aBill(p){const c=(await api.getSettings())||{};
+ p.innerHTML=`<h2>Billing</h2><p class="d">Premium is sold through Stripe Checkout.</p><form id="bf" style="max-width:420px"><label class="fld"><span>Price shown to customers</span><input class="in" id="bp" value="${h(c.price_label||"$9.99")}"></label><label class="fld"><span>Stripe price ID</span><input class="in" id="bi" placeholder="price_…" value="${h(c.stripe_price_id||"")}"></label><button class="btn">Save billing settings</button></form>
+ <div class="note info" style="margin-top:24px;max-width:620px">Keep your Stripe secret key and webhook signing secret in Supabase secrets (STRIPE_SECRET_KEY, STRIPE_WEBHOOK_SECRET), never on this page. Send the checkout.session.completed and customer.subscription.deleted webhooks to <b>${h((CFG.url||"https://YOUR-PROJECT.supabase.co")+"/functions/v1/stripe-webhook")}</b>.</div>`;
+ $("bf").onsubmit=async e=>{e.preventDefault();const v={price_label:$("bp").value.trim(),stripe_price_id:$("bi").value.trim()};try{await api.saveSettings(v);cfg={...cfg,...v};toast("Billing settings saved.")}catch(err){toast(err.message)}}}
+/* chat */
+async function send(){const text=$("prompt").value.trim();if(!text||sending)return;
+ if(!canUse(selected))return needAccess();
+ if(!me){const n=store.g("jai:gm",0);if(n>=(cfg.guest_limit??5))return openAuth("up",["info","You've used your free messages. Create an account to keep chatting."]);store.s("jai:gm",n+1)}
+ if(!cur){cur={id:String(Date.now()),title:text.slice(0,40),msgs:[]};chats.unshift(cur)}
+ sending=true;cur.msgs.push({role:"user",content:text});addMessage("user",text);$("prompt").value="";resize();drawHist();
+ let r;try{r=await api.chat(selected.id,cur.msgs.map(({role,content})=>({role,content})))}catch(e){r="JAI couldn't get a reply from "+selected.name+". "+(e.message||"Try again in a moment.")}
+ cur.msgs.push({role:"assistant",content:r,model:selected.name});saveChats();await addMessage("assistant",r,selected.name,true);sending=false}
+$("acctBtn").onclick=e=>{e.stopPropagation();$("acctMenu").classList.toggle("open")};
+document.addEventListener("click",e=>{const a=e.target.closest("[data-auth]");if(a)openAuth(a.dataset.auth);if(e.target.classList.contains("view")&&!RECOVERY)go("chat");const g=e.target.closest("[data-go]");if(g){go(g.dataset.go);$("acctMenu").classList.remove("open");$("sidebar").classList.remove("open")}
+ if(!e.target.closest(".account"))$("acctMenu").classList.remove("open");
+ if(!e.target.closest("#sidebar,#openSidebar"))$("sidebar").classList.remove("open")});
+async function aKeys(p){const [ms,ks]=await Promise.all([api.listModels(),api.keyStatus()]);
+ const provs=[...new Set(["OpenAI","Anthropic","Google","DeepSeek","xAI","Mistral","Meta",...ms.map(x=>x.provider)])],st=Object.fromEntries(ks.map(k=>[k.provider,k.last4]));
+ p.innerHTML=`<h2>API keys</h2><p class="d">Paste a provider's key once. It is stored on the server, used only by the chat function, and can't be read back here.</p>
+ <div class="wrap"><table class="tbl"><thead><tr><th>Provider</th><th>Status</th><th>New key</th><th></th></tr></thead><tbody>${provs.map(v=>`<tr><td>${h(v)}</td><td>${st[v]?`<span class="pill pro">Set</span> <small>…${h(st[v])}</small>`:'<span class="pill">Not set</span>'}</td><td><input class="in" style="height:38px;min-width:220px" type="password" autocomplete="off" placeholder="Paste API key" aria-label="${h(v)} API key" data-p="${h(v)}"></td><td style="white-space:nowrap"><button class="btn ghost sm" data-s="${h(v)}">Save</button> ${st[v]?`<button class="btn ghost sm danger" data-r="${h(v)}">Remove</button>`:""}</td></tr>`).join("")}</tbody></table></div>`;
+ p.onclick=async e=>{const s=e.target.closest("[data-s]"),r=e.target.closest("[data-r]");if(!s&&!r)return;const v=s?s.dataset.s:r.dataset.r,i=[...p.querySelectorAll("input[data-p]")].find(x=>x.dataset.p===v);
+  try{if(s){if(i.value.trim().length<8)return toast("Paste a valid API key.");await api.setKey(v,i.value.trim())}else{if(!confirm("Remove the "+v+" key?"))return;await api.setKey(v,"")}toast(v+(s?" key saved.":" key removed."));aKeys(p)}catch(err){toast(err.message)}}}
+let chats=[],cur=null;
+const ck=()=>"jai:chats:"+(me?me.id:"guest"),saveChats=()=>store.s(ck(),chats.slice(0,50));
+function loadChats(){chats=store.g(ck(),[]);cur=null;drawHist();showChat()}
+function drawHist(q=""){$("history").innerHTML=chats.filter(c=>c.title.toLowerCase().includes(q)).map(c=>`<div class="hrow ${cur&&c.id===cur.id?"on":""}"><button class="history-item" data-c="${c.id}">${h(c.title)}</button><button class="hdel" data-del="${c.id}" aria-label="Delete chat">✕</button></div>`).join("")||`<div class="empty-h">${chats.length?"No matches":"No chats yet"}</div>`}
+function showChat(){$("messages").innerHTML="";$("welcome").style.display=cur?.msgs.length?"none":"block";
+ $("welcome").querySelector("p").textContent=me?"Pick a model below and start a conversation.":"You're chatting as a guest. Sign up for free to unlock more models and save your chats.";
+ (cur?.msgs||[]).forEach(m=>addMessage(m.role,m.content,m.model))}
+$("history").onclick=e=>{const d=e.target.closest("[data-del]");if(d){chats=chats.filter(c=>c.id!==d.dataset.del);if(cur&&cur.id===d.dataset.del)cur=null;saveChats();drawHist($("hq").value.toLowerCase());showChat();return}
+ const b=e.target.closest("[data-c]");if(b){cur=chats.find(c=>c.id===b.dataset.c);drawHist();showChat();$("sidebar").classList.remove("open")}};
+$("searchBtn").onclick=()=>{$("hq").hidden=!$("hq").hidden;if(!$("hq").hidden)$("hq").focus();else{$("hq").value="";drawHist()}};
+$("hq").oninput=e=>drawHist(e.target.value.toLowerCase());
+const needAccess=()=>me?go("premium"):openAuth("up",["info","Create a free account to use more models."]);
+function openAuth(m,note){if(me)return;setMode(m,note);go("auth");setTimeout(()=>$(m==="up"?"name":"email").focus(),50)}
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!RECOVERY)go("chat")});
+async function boot(){updateSelected();setMode(RECOVERY?"reset":"in");$("demoNote").hidden=!!sb;
+ if(RECOVERY){go("auth");return}try{await enter()}catch(e){toast("Couldn't reach the server. Check your connection and reload.")}}
+$("newChat").onclick=newChat;
+$("modelTrigger").onclick=()=>$("modelMenu").classList.toggle("open");
+$("send").onclick=send;
+$("prompt").addEventListener("input",resize);
+$("prompt").addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();send()}});
+document.querySelectorAll("[data-toast]").forEach(b=>b.onclick=()=>toast(b.dataset.toast));
+$("collapse").onclick=()=>{document.querySelector(".app").classList.toggle("collapsed");let s=document.querySelector(".sidebar");if(s.style.display==="none"){s.style.display="flex";document.querySelector(".app").style.gridTemplateColumns="280px minmax(0,1fr)"}else{document.querySelector(".app").style.gridTemplateColumns="0 minmax(0,1fr)";s.style.display="none"}};
+$("openSidebar").onclick=()=>$("sidebar").classList.toggle("open");
+document.addEventListener("click",e=>{if(!e.target.closest(".model-picker"))$("modelMenu").classList.remove("open")});
+boot();
+</script>
+</body>
+</html>
